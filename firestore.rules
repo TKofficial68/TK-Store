@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.owner == true
+        && exists(/databases/$(database)/documents/ownerSecurity/owner)
+        && get(/databases/$(database)/documents/ownerSecurity/owner).data.uid == request.auth.uid;
+    }
+    function published(data) {
+      return data.isPublished == true && data.deletionStatus == 'active';
+    }
+    function bounded() {
+      return request.query.limit != null && request.query.limit <= 100;
+    }
+    function validItem(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 140
+        && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 100
+        && data.isPublished is bool && data.isFeatured is bool && data.isTrending is bool
+        && data.deletionStatus in ['active', 'deleting'];
+    }
+    match /apps/{docId} {
+      allow get: if published(resource.data) || isOwner();
+      allow list: if (bounded() && published(resource.data)) || isOwner();
+      allow create, update: if isOwner() && validItem(request.resource.data);
+      allow delete: if isOwner();
+    }
+    match /games/{docId} {
+      allow get: if published(resource.data) || isOwner();
+      allow list: if (bounded() && published(resource.data)) || isOwner();
+      allow create, update: if isOwner() && validItem(request.resource.data);
+      allow delete: if isOwner();
+    }
+    match /files/{docId} {
+      allow get: if published(resource.data) || isOwner();
+      allow list: if (bounded() && published(resource.data)) || isOwner();
+      allow create, update: if isOwner() && validItem(request.resource.data);
+      allow delete: if isOwner();
+    }
+    match /categories/{docId} {
+      allow get: if true;
+      allow list: if bounded() || isOwner();
+      allow write: if isOwner();
+    }
+    match /banners/{docId} {
+      allow get: if (resource.data.isActive == true && resource.data.itemPublished == true) || isOwner();
+      allow list: if (bounded() && resource.data.isActive == true && resource.data.itemPublished == true) || isOwner();
+      allow write: if isOwner();
+    }
+    match /settings/{docId} {
+      allow get: if docId in ['website', 'theme', 'activeTheme', 'design', 'animations', 'navigation'] || isOwner();
+      allow list: if isOwner();
+      allow write: if isOwner();
+    }
+    match /notifications/{docId} {
+      allow get: if resource.data.isActive == true || isOwner();
+      allow list: if (bounded() && resource.data.isActive == true) || isOwner();
+      allow write: if isOwner();
+    }
+    match /reviews/{docId} {
+      allow get: if resource.data.status == 'approved' || isOwner();
+      allow list: if (bounded() && resource.data.status == 'approved') || isOwner();
+      allow write: if isOwner();
+    }
+    match /appVersions/{docId} { allow read, write: if isOwner(); }
+    match /gameVersions/{docId} { allow read, write: if isOwner(); }
+    match /fileVersions/{docId} { allow read, write: if isOwner(); }
+    match /downloadLogs/{docId} { allow read, write: if isOwner(); }
+    match /requests/{docId} { allow read, write: if isOwner(); }
+    match /adminLogs/{docId} { allow read, write: if isOwner(); }
+    match /deletionJobs/{docId} { allow read, write: if isOwner(); }
+    match /uploadJobs/{docId} { allow read, write: if isOwner(); }
+    match /ownerSecurity/{docId} { allow read, write: if false; }
+    match /users/{docId} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "indexes": [
+    { "collectionGroup": "apps", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "apps", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "isFeatured", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "apps", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "isTrending", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "apps", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "searchTokens", "arrayConfig": "CONTAINS" }] },
+    { "collectionGroup": "games", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "games", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "isFeatured", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "games", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isPublished", "order": "ASCENDING" }, { "fieldPath": "deletionStatus", "order": "ASCENDING" }, { "fieldPath": "searchTokens", "arrayConfig": "CONTAINS" }] },
+    { "collectionGroup": "banners", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "isActive", "order": "ASCENDING" }, { "fieldPath": "itemPublished", "order": "ASCENDING" }, { "fieldPath": "isPinned", "order": "DESCENDING" }, { "fieldPath": "priority", "order": "DESCENDING" }] },
+    { "collectionGroup": "reviews", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "itemId", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" }] },
+    { "collectionGroup": "downloadLogs", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "itemId", "order": "ASCENDING" }, { "fieldPath": "eventType", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": []
+}

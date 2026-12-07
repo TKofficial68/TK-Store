@@ -1,0 +1,28 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isPublicAsset() {
+      return request.path.matches('public/.*') && request.resource == null;
+    }
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /apps/{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /games/{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /private/{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}
